@@ -1,26 +1,34 @@
 
 import { useState } from "react";
-import { useNavigate , Link } from "react-router-dom";
+import { useNavigate , useLocation , Link } from "react-router-dom";
 
 function StudentLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   function handleSubmit(e) {
     e.preventDefault();
+    const registerdata = location.state;
 
     if (email === "" || password === "") {
       alert("Please fill all fields");
       return;
     }
 
+    if(registerdata && email === registerdata.email && password === registerdata.password){
     alert("Login Successful!");
 
-    navigate("/student-dashboard");
+    navigate("/studentDashboard",{
+      state:registerdata
+    });
+  } else {
+    alert("Invalid Email or Password");
   }
 
+  }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
 

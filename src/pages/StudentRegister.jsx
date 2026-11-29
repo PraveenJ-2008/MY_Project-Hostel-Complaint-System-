@@ -13,7 +13,9 @@ function StudentRegister() {
  function handleRegister(data) {
   console.log(data);
   alert("Registration Successful!");
-  navigate("/student-login");
+  navigate("/studentlogin",{
+    state:data
+  });
 }
 
   return (
@@ -75,7 +77,7 @@ function StudentRegister() {
 
         <p className="text-center mt-5 text-gray-600">
           Already have an account?{" "}
-          <Link to="/student-login" className="text-blue-600 font-semibold">
+          <Link to="/studentlogin" className="text-blue-600 font-semibold">
             Login
           </Link>
         </p>
