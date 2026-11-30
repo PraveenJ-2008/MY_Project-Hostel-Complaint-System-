@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate , useLocation , Link } from "react-router-dom";
+import API from "../api";
 
 function StudentLogin() {
   const [email, setEmail] = useState("");
@@ -9,26 +10,34 @@ function StudentLogin() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  function handleSubmit(e) {
-    e.preventDefault();
-    const registerdata = location.state;
+  
+async function handleSubmit(e) {
+  e.preventDefault();
 
-    if (email === "" || password === "") {
-      alert("Please fill all fields");
-      return;
-    }
+  if (email === "" || password === "") {
+    alert("Please fill all fields");
+    return;
+  }
 
-    if(registerdata && email === registerdata.email && password === registerdata.password){
-    alert("Login Successful!");
-
-    navigate("/studentDashboard",{
-      state:registerdata
+  try {
+    const response = await API.post("/login", {
+      email,
+      password
     });
-  } else {
-    alert("Invalid Email or Password");
-  }
 
+    alert(response.data.message);
+
+    navigate("/studentDashboard", {
+      state: response.data.student
+    });
+
+  } catch (error) {
+    alert(
+      error.response?.data?.message || "Login Failed"
+    );
   }
+}
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
 

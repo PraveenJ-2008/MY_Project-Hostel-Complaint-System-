@@ -1,4 +1,4 @@
-function AminDashboard() {
+function AdminDashboard() {
     return ( 
         <div></div>
      );
