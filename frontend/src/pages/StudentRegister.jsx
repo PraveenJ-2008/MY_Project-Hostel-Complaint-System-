@@ -14,7 +14,7 @@ function StudentRegister() {
 
 async function handleRegister(data) {
   try {
-    const response = await API.post("/register", data);
+    const response = await API.post("/register", data);  
 
     alert(response.data.message);
 

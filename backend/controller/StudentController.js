@@ -1,4 +1,4 @@
-
+const bcrypt = require("bcrypt");
 const Student = require("../models/student");
 
 const registerStudent = async (req, res) => {
@@ -20,12 +20,12 @@ const registerStudent = async (req, res) => {
         message: "Student already registered"
       });
     }
-
+    const hashedPassword = await bcrypt.hash(password, 10);
     const student = new Student({
       name,
       registerNumber,
       email,
-      password,
+      password:hashedPassword,
       phone,
       hostelBlock,
       roomNumber
@@ -50,7 +50,16 @@ const loginStudent = async (req, res) => {
 
     const student = await Student.findOne({ email });
 
-    if (!student || student.password !== password) {
+    if (!student) {
+      return res.status(400).json({
+        message: "Invalid Email or Password"
+      });
+    }
+
+    const PasswordValid = await bcrypt.compare(
+      password,student.password);
+
+    if (!PasswordValid) {
       return res.status(400).json({
         message: "Invalid Email or Password"
       });
@@ -58,7 +67,15 @@ const loginStudent = async (req, res) => {
 
     res.status(200).json({
       message: "Login Successful",
-      student
+      student: {
+        _id: student._id,
+        name: student.name,
+        registerNumber: student.registerNumber,
+        email: student.email,
+        phone: student.phone,
+        hostelBlock: student.hostelBlock,
+        roomNumber: student.roomNumber
+      }
     });
 
   } catch (error) {
@@ -68,4 +85,21 @@ const loginStudent = async (req, res) => {
   }
 };
 
-module.exports = { registerStudent, loginStudent };
+const getStudents = async (req,res) => {
+  try{
+    const students = await Student.find().select("-password");
+    res.status(200).json({
+      success:true,
+      message:"Students Fetched Successfully",
+      data:students
+    });
+
+  }catch(error){
+    res.status(500).json({
+      success: false,
+      message: "Students data missing"
+    });
+  }
+};
+
+module.exports = { registerStudent, loginStudent , getStudents };
