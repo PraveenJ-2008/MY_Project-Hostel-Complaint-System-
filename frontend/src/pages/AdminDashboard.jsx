@@ -1,6 +1,6 @@
 function AdminDashboard() {
     return ( 
-        <div></div>
+        <div>g</div>
      );
 }
 
