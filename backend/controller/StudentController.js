@@ -38,10 +38,28 @@ const registerStudent = async (req, res) => {
     });
 
   } catch (error) {
-    res.status(500).json({
-      message: error.message
+    if (error.name === "ValidationError") {
+        return res.status(400).json({
+          success: false,
+          message: "Validation error",
+          data: error.message
+        });
+    }
+
+    if (error.code === 11000) {
+        return res.status(409).json({
+          success: false,
+          message: "Email or Register Number already exists",
+          data: error.message
+        });
+    }
+
+    return res.status(500).json({
+        success: false,
+        message: "Registration failed",
+        data: error.message
     });
-  }
+}
 };
 
 const loginStudent = async (req, res) => {
