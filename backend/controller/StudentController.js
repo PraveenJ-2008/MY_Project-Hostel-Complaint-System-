@@ -70,6 +70,7 @@ const loginStudent = async (req, res) => {
 
     if (!student) {
       return res.status(400).json({
+        success: false,
         message: "Invalid Email or Password"
       });
     }
@@ -79,6 +80,7 @@ const loginStudent = async (req, res) => {
 
     if (!PasswordValid) {
       return res.status(400).json({
+        success: false,
         message: "Invalid Email or Password"
       });
     }
@@ -98,7 +100,9 @@ const loginStudent = async (req, res) => {
 
   } catch (error) {
     res.status(500).json({
-      message: error.message
+      success: false,
+      message: "Login failed",
+      data: error.message
     });
   }
 };
