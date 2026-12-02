@@ -12,12 +12,11 @@ function StudentRegister() {
   const navigate = useNavigate();
 
 
-async function handleRegister(data) {
+const handleRegister = async (data) => {
   try {
-    const response = await API.post("/register", data);  
+    const response = await API.post("/register", data);
 
     alert(response.data.message);
-
     navigate("/studentlogin");
 
   } catch (error) {
@@ -25,7 +24,7 @@ async function handleRegister(data) {
       error.response?.data?.message || "Registration Failed"
     );
   }
-}
+};
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">

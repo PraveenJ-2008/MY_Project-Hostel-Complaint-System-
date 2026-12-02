@@ -1,6 +1,6 @@
 const bcrypt = require("bcrypt");
 const Student = require("../models/student");
-
+const JWT = require("jsonwebtoken");
 const registerStudent = async (req, res) => {
   try {
     const {
@@ -85,8 +85,19 @@ const loginStudent = async (req, res) => {
       });
     }
 
+    const token = JWT.sign({
+    id: student._id,
+    role: "admin"
+    },
+    process.env.JWT_SECRET,
+    {
+    expiresIn: process.env.JWT_EXPIRES
+    }
+   );
+
     res.status(200).json({
       message: "Login Successful",
+      token: token,
       student: {
         _id: student._id,
         name: student.name,

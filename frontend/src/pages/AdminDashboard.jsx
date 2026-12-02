@@ -9,16 +9,21 @@ function AdminDashboard() {
 
     const getStudents = async () => {
       try {
-        const response = await API.get("/getStudents");
+        const token = localStorage.getItem("token")
+        const response = await API.get("/getStudents", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
 
-        if(response.data.success === true){
-        setStudents(response.data.data);
-        }else{
-            console.log(response.data.message)
+        if (response.data.success === true) {
+          setStudents(response.data.data);
+        } else {
+          console.log(response.data.message)
         }
 
       } catch (error) {
-        console.log(error);
+        console.log(error.response.data);
       }
     };
 
@@ -39,7 +44,7 @@ function AdminDashboard() {
 
           students.map((student) => (
 
-            <div key={student._id}className="border-b py-4">
+            <div key={student._id} className="border-b py-4">
               <p><b>Name:</b> {student.name}</p>
               <p><b>Register Number:</b> {student.registerNumber}</p>
               <p><b>Email:</b> {student.email}</p>
