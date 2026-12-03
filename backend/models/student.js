@@ -39,6 +39,11 @@ const studentSchema = new mongoose.Schema({
   roomNumber: {
     type: String,
     required: true
+  },
+
+  role:{
+    type:String,
+    default:"student"
   }
 });
 

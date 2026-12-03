@@ -20,7 +20,7 @@ const authmiddleware = async (req, res, next) => {
         process.env.JWT_SECRET
     )
 
-    const user = await Student.findById(decoded.id).select("_id");
+    const user = await Student.findById(decoded.id).select("_id role");
 
     if (!user) {
       return res.status(400).json({
@@ -31,7 +31,7 @@ const authmiddleware = async (req, res, next) => {
 
     req.user = {
       id: user._id,
-      role: "admin"
+      role: user.role
     };
 
     next();
@@ -41,12 +41,9 @@ const authmiddleware = async (req, res, next) => {
             return res.status(401).json({
                 success: false,
                 message: "Invalid or Expired Token"
-            })
+            });
         }
-        return res.status(500).json({
-            success: false,
-            message: "Authentication failed"
-        })
+        next(error);
     }
 
 }
