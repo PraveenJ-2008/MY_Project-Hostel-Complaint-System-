@@ -5,16 +5,36 @@ const dotenv = require("dotenv");
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware");
+const limiter = require("./middleware/ratelimitmiddleware");
 dotenv.config();
 connectDB();
-
-
 const app = express();
 
-app.use(cors());
+
+const allowedOrigins = [
+  "http://localhost:5173"
+];
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    console.log("Request Origin:", origin);
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+console.log("Allowed Origins:", allowedOrigins);
+
+app.use(cors(corsOptions));
 app.use(express.json());
-app.use("/api/students", authRoutes);
-app.use("/api/students", studentRoutes);
+app.use("/api/students",limiter, authRoutes);
+app.use("/api/students",limiter, studentRoutes);
 app.use(errorhandlingmiddleware);
 
 app.listen(5001, () => {
