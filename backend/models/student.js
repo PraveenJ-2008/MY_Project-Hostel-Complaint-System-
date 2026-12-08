@@ -44,7 +44,12 @@ const studentSchema = new mongoose.Schema({
   role:{
     type:String,
     default:"student"
-  }
+  },
+  
+  profilePhotoKey: {
+    type: String,
+    default: null
+}
 });
 
 const Student = mongoose.model("Student", studentSchema);
