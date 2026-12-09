@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:5001/api/students"
+  baseURL: "https://my-project-hostel-complaint-system.vercel.app"
 });
 
 export default API;
