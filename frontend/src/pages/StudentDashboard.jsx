@@ -14,7 +14,7 @@ function StudentDashboard() {
           return;
         }
 
-        const response = await API.get("/getStudentById", {
+        const response = await API.get("/api/students/getStudentById", {
           headers: {
             Authorization: `Bearer ${token}`
           }

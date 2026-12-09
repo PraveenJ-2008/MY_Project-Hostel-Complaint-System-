@@ -13,7 +13,7 @@ function AdminLogin() {
         event.preventDefault();
 
         try {
-            const response = await API.post("/login", {
+            const response = await API.post("/api/students/login", {
                 email,
                 password
             });

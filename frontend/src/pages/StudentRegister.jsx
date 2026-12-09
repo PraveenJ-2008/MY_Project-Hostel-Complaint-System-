@@ -14,7 +14,7 @@ function StudentRegister() {
 
 const handleRegister = async (data) => {
   try {
-    const response = await API.post("/register", data);
+    const response = await API.post("/api/students/register", data);
 
     alert(response.data.message);
     navigate("/studentlogin");
